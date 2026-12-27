@@ -1,213 +1,123 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>भर्ती विवरण - SarkariPvtJobs.in</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Details</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { background-color: #f3f4f6; color: #1f2937; padding: 10px; }
-    .top-bar { max-width: 850px; margin: 0 auto 10px; background: #990000; color: #fff; padding: 12px 16px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
-    .top-bar a { color: #fff; text-decoration: none; font-weight: bold; font-size: 16px; }
-    .paper-container { max-width: 850px; margin: 0 auto; background: #ffffff; border: 1px solid #d1d5db; border-top: 4px solid #990000; border-radius: 6px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    .back-home { display: inline-block; margin-bottom: 12px; font-size: 14px; font-weight: 600; color: #1d4ed8; text-decoration: none; }
-    .sheet-header { background-color: #990000; color: #ffffff; text-align: center; padding: 16px; border-radius: 6px; margin-bottom: 16px; }
-    .sheet-header h1 { font-size: 20px; font-weight: 700; line-height: 1.4; }
-    .sheet-header p { font-size: 13.5px; opacity: 0.95; margin-top: 5px; }
-    .short-info { background: #fefce8; border-left: 4px solid #eab308; padding: 12px; margin-bottom: 16px; font-size: 13.5px; line-height: 1.6; border-radius: 4px; }
-    .sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
-    .section-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 14px; background-color: #f8fafc; }
-    .section-card h3 { font-size: 15px; color: #990000; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 10px; }
-    .section-card ul { list-style-type: disc; padding-left: 18px; font-size: 13.5px; line-height: 1.7; }
-    .vac-table, .links-sheet { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
-    .vac-table th, .vac-table td, .links-sheet th, .links-sheet td { border: 1px solid #990000; padding: 10px; text-align: center; }
-    .vac-table th, .links-sheet th { background-color: #990000; color: #ffffff; font-size: 14px; }
-    .btn-apply-main { display: inline-block; background-color: #15803d; color: #ffffff; padding: 9px 20px; font-size: 14px; font-weight: bold; text-decoration: none; border-radius: 4px; }
-    .btn-apply-main:hover { background-color: #166534; }
-    .social-box { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px dashed #cbd5e1; }
-    .btn-wa { background: #25D366; color: #fff; padding: 9px 16px; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 13.5px; }
-    .footer-note { text-align: center; font-size: 12px; color: #6b7280; margin-top: 20px; }
-    @media (max-width: 650px) { .sheet-grid { grid-template-columns: 1fr; } .sheet-header h1 { font-size: 17px; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.6;
+      padding: 14px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .back {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .active { background: #16a34a; }
+    .expired { background: #dc2626; }
+    h1 { font-size: 1.25rem; margin-bottom: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; width: 38%; color: #334155; }
+    .apply-btn {
+      display: block;
+      text-align: center;
+      background: #1d4ed8;
+      color: #fff;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #64748b;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+    }
   </style>
 </head>
 <body>
-
-  <div class="top-bar">
-    <a href="index.html">SarkariPvtJobs.in</a>
-    <a href="index.html" style="font-size: 13px; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 4px;">सभी नौकरियां देखें</a>
-  </div>
-
-  <div class="paper-container">
-    <a href="index.html" class="back-home">← वापस होमपेज पर जाएं (Home)</a>
-
-    <div class="sheet-header">
-      <h1 id="jTitle">भर्ती विवरण लोड हो रहा है...</h1>
-      <p id="jDept">विभाग / भर्ती बोर्ड</p>
-    </div>
-
-    <div class="short-info" id="jShortInfo">
-      <strong>संक्षिप्त जानकारी (Short Information):</strong> इस भर्ती से जुड़ी सभी महत्वपूर्ण तिथियां, पात्रता, आयु सीमा और आधिकारिक आवेदन लिंक नीचे दिए गए हैं। आवेदन करने से पहले आधिकारिक विज्ञप्ति (Notification) अवश्य पढ़ें।
-    </div>
-
-    <div class="sheet-grid">
-      <div class="section-card">
-        <h3>महत्वपूर्ण तिथियाँ (Important Dates)</h3>
-        <ul>
-          <li>आवेदन स्थिति: <b style="color:#15803d;">Active (आवेदन चालू है)</b></li>
-          <li>अंतिम तिथि (Last Date): <b id="jLastDate" style="color:#b91c1c;">विज्ञप्ति देखें</b></li>
-          <li>परीक्षा / इंटरव्यू तिथि: <b>यथाशीघ्र अधिसूचित</b></li>
-        </ul>
-      </div>
-
-      <div class="section-card">
-        <h3>आवेदन शुल्क (Application Fee)</h3>
-        <ul>
-          <li id="jFee"><b>विज्ञप्ति के अनुसार देखें</b></li>
-          <li>भुगतान का माध्यम: <b>Online (Debit/Credit Card, UPI, Net Banking)</b></li>
-        </ul>
-      </div>
-
-      <div class="section-card">
-        <h3>आयु सीमा (Age Limit)</h3>
-        <ul>
-          <li id="jAge"><b>न्यूनतम 18 वर्ष (नियमानुसार)</b></li>
-          <li>आरक्षित वर्गों (SC/ST/OBC) को सरकारी नियमानुसार अधिकतम आयु में छूट।</li>
-        </ul>
-      </div>
-
-      <div class="section-card">
-        <h3>पात्रता विवरण (Eligibility)</h3>
-        <ul>
-          <li id="jEligibility">मान्यता प्राप्त बोर्ड/विश्वविद्यालय से संबंधित योग्यता।</li>
-          <li>विस्तृत पद विवरण हेतु नीचे दिए गए आधिकारिक लिंक पर क्लिक करें।</li>
-        </ul>
-      </div>
-    </div>
-
-    <table class="vac-table">
-      <thead>
-        <tr>
-          <th>पद का नाम (Post Name)</th>
-          <th>कुल पद (Total Posts)</th>
-          <th>योग्यता (Qualification)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td id="tablePostName">विभिन्न पद</td>
-          <td id="tableTotalPosts" style="font-weight:bold; color:#047857;">विज्ञप्ति देखें</td>
-          <td id="tableQual">पदानुसार</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <table class="links-sheet">
-      <thead>
-        <tr>
-          <th>महत्वपूर्ण उपयोगी लिंक (Important Links)</th>
-          <th>सीधा लिंक (Direct Click)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b>Apply Online / Official Notification (यहाँ से आवेदन करें)</b></td>
-          <td><a href="#" id="jApplyBtn" target="_blank" rel="noopener" class="btn-apply-main">यहाँ क्लिक करें (Click Here)</a></td>
-        </tr>
-        <tr>
-          <td>आधिकारिक वेबसाइट / करियर पोर्टल (Official Website)</td>
-          <td><a href="#" id="jOfficialBtn" target="_blank" rel="noopener" style="color:#1d4ed8; font-weight:bold;">Official Portal खोलें</a></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="social-box">
-      <a href="#" id="waShareBtn" target="_blank" class="btn-wa">📲 इस नौकरी को WhatsApp पर शेयर करें</a>
-    </div>
-
-    <div class="footer-note">
-      <strong>अस्वीकरण (Disclaimer):</strong> SarkariPvtJobs.in एक सूचना पोर्टल है। किसी भी पद पर आवेदन करने से पहले संबंधित विभाग की आधिकारिक वेबसाइट पर जानकारी की पुष्टि अवश्य करें।
-    </div>
+  <div class="wrap">
+    <a class="back" href="index.html">← सभी जॉब्स पर वापस जाएं</a>
+    <div class="box" id="detailBox">लोड हो रहा है...</div>
   </div>
 
   <script>
-    const SUPABASE_URL = "https://anyhcstvepkrxualrfak.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_LK9xI-AnpXczlS0doodPFA_OUsTSszm";
+    const id = new URLSearchParams(window.location.search).get("id");
+    const box = document.getElementById("detailBox");
 
-    const params = new URLSearchParams(window.location.search);
-    const jobId = params.get("id");
-    const jobTitle = params.get("title");
-    const jobDept = params.get("dept");
-    const jobLink = params.get("link");
-
-    function getOfficialHome(title, fallbackUrl) {
-      const t = (title || "").toLowerCase();
-      if (t.includes("ssc")) return "https://ssc.gov.in/";
-      if (t.includes("rrb") || t.includes("railway") || t.includes("ntpc")) return "https://www.rrbapply.gov.in/";
-      if (t.includes("upsssc")) return "http://upsssc.gov.in/";
-      if (t.includes("police")) return "http://uppbpb.gov.in/";
-      if (t.includes("ibps")) return "https://www.ibps.in/";
-      if (t.includes("tcs")) return "https://www.tcs.com/careers";
-      if (t.includes("amazon")) return "https://www.amazon.jobs/en/";
-      if (t.includes("infosys")) return "https://www.infosys.com/careers/";
-      if (t.includes("hdfc")) return "https://www.hdfcbank.com/personal/about-us/careers";
-      return fallbackUrl || "https://www.ncs.gov.in/";
-    }
-
-    function setupShare(title) {
-      const shareText = encodeURIComponent(`नई भर्ती अपडेट: ${title}\nपूरी जानकारी और आवेदन लिंक यहाँ देखें: ${window.location.href}`);
-      document.getElementById("waShareBtn").href = `https://api.whatsapp.com/send?text=${shareText}`;
-    }
-
-    async function loadFullJobSheet() {
-      if (jobTitle) {
-        const decodedTitle = decodeURIComponent(jobTitle);
-        document.title = `${decodedTitle} - SarkariPvtJobs.in`;
-        document.getElementById("jTitle").innerText = decodedTitle;
-        document.getElementById("tablePostName").innerText = decodedTitle;
-        if (jobDept) document.getElementById("jDept").innerText = decodeURIComponent(jobDept);
-
-        const rawUrl = jobLink ? decodeURIComponent(jobLink) : getOfficialHome(decodedTitle, "");
-        document.getElementById("jApplyBtn").href = rawUrl;
-        document.getElementById("jOfficialBtn").href = getOfficialHome(decodedTitle, rawUrl);
-        setupShare(decodedTitle);
-        return;
-      }
-
-      if (jobId && !isNaN(jobId)) {
-        try {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/jobs?id=eq.${jobId}&select=*`, {
-            headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-          });
-          const list = await res.json();
-          if (list && list.length > 0) {
-            const j = list[0];
-            document.title = `${j.title} - SarkariPvtJobs.in`;
-            document.getElementById("jTitle").innerText = j.title;
-            document.getElementById("jDept").innerText = j.company_dept || "भर्ती पोर्टल";
-            document.getElementById("tablePostName").innerText = j.title;
-
-            if (j.last_date) document.getElementById("jLastDate").innerText = j.last_date;
-            if (j.fee) document.getElementById("jFee").innerText = j.fee;
-            if (j.age_limit) document.getElementById("jAge").innerText = j.age_limit;
-            if (j.eligibility) {
-              document.getElementById("jEligibility").innerText = j.eligibility;
-              document.getElementById("tableQual").innerText = j.eligibility;
-            }
-            if (j.total_posts) document.getElementById("tableTotalPosts").innerText = j.total_posts;
-
-            const directLink = j.apply_link || getOfficialHome(j.title, "");
-            document.getElementById("jApplyBtn").href = directLink;
-            document.getElementById("jOfficialBtn").href = getOfficialHome(j.title, directLink);
-            setupShare(j.title);
-            return;
-          }
-        } catch (err) {
-          console.error("Fetch Error:", err);
+    fetch("jobs.json?v=" + Date.now())
+      .then(r => r.json())
+      .then(list => {
+        const job = (Array.isArray(list) ? list : []).find(j => String(j.id) === String(id));
+        if (!job) {
+          box.innerHTML = `<p>यह जॉब उपलब्ध नहीं है या 60 दिन पूरे होने के बाद हटाई जा चुकी है।</p>`;
+          return;
         }
-      }
-    }
-
-    loadFullJobSheet();
+        const expired = job.status === "Expired";
+        document.title = job.title;
+        box.innerHTML = `
+          <span class="badge ${expired ? "expired" : "active"}">${expired ? "Expired / Closed" : "Active"}</span>
+          <h1>${job.title}</h1>
+          <table>
+            <tr><th>विभाग / स्रोत</th><td>${job.company_dept || "-"}</td></tr>
+            <tr><th>कुल पद</th><td>${job.total_posts || "विज्ञप्ति देखें"}</td></tr>
+            <tr><th>योग्यता</th><td>${job.eligibility || "नोटिफिकेशन देखें"}</td></tr>
+            <tr><th>आयु सीमा</th><td>${job.age_limit || "नोटिफिकेशन देखें"}</td></tr>
+            <tr><th>आवेदन शुल्क</th><td>${job.fee || "नोटिफिकेशन देखें"}</td></tr>
+            <tr><th>अंतिम तिथि</th><td>${job.last_date || "नोटिफिकेशन देखें"}</td></tr>
+            <tr><th>अपडेट तिथि</th><td>${job.published_date || "-"}</td></tr>
+          </table>
+          <a class="apply-btn" href="${job.apply_link}" target="_blank" rel="noopener noreferrer">
+            ऑफिशियल लिंक / पूरी जानकारी खोलें ↗
+          </a>
+          <div class="note">
+            नोट: आवेदन करने से पहले हमेशा संबंधित विभाग का ऑफिशियल नोटिफिकेशन ध्यान से पढ़ें। एक्सपायर होने के 60 दिन बाद यह पोस्ट स्वतः हटा दी जाएगी।
+          </div>
+        `;
+      })
+      .catch(() => {
+        box.innerHTML = `<p>डेटा लोड करने में समस्या आई। कृपया थोड़ी देर बाद पुनः प्रयास करें।</p>`;
+      });
   </script>
 </body>
 </html>
