@@ -31,5 +31,3 @@ jobs:
           git add jobs.json
           git diff --staged --quiet || git commit -m "Auto update jobs.json"
           git push
-concurrency:
-  
