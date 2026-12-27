@@ -34,7 +34,16 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
     header h1 { font-size: 1.35rem; font-weight: 700; }
-    header p { font-size: 0.85rem; opacity: 0.9; margin-top: 2px; }
+    header p { font-size: 0.85rem; opacity: 0.92; margin-top: 2px; }
+    .notice-bar {
+      background: #fef3c7;
+      color: #92400e;
+      border-bottom: 1px solid #fcd34d;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      text-align: center;
+      font-weight: 500;
+    }
     .container { max-width: 960px; margin: 0 auto; padding: 14px; }
     .search-box {
       width: 100%;
@@ -152,20 +161,43 @@
     }
     footer {
       margin-top: 28px;
-      padding: 18px 14px;
+      padding: 22px 16px;
       background: #0f172a;
       color: #cbd5e1;
-      text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
-    footer a { color: #93c5fd; text-decoration: none; margin: 0 8px; }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+      text-align: center;
+    }
+    .footer-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px;
+      line-height: 1.55;
+    }
+    .footer-box strong { color: #f8fafc; }
+    footer a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <header>
     <h1>Sarkari & Private Jobs</h1>
-    <p>रोज़ अपडेटेड सरकारी, प्राइवेट, फ्रेशर जॉब्स, रिज़ल्ट और एडमिट कार्ड</p>
+    <p>सरकारी, प्राइवेट, फ्रेशर जॉब्स, रिज़ल्ट और एडमिट कार्ड के ताज़ा अपडेट</p>
   </header>
+
+  <div class="notice-bar">
+    ⚠️ <strong>सूचना (Disclaimer):</strong> यह एक <strong>प्राइवेट / स्वतंत्र जॉब सूचना वेबसाइट</strong> है — यह कोई सरकारी वेबसाइट नहीं है। हम केवल विभिन्न सरकारी व प्राइवेट भर्तियों की जानकारी उपलब्ध कराते हैं।
+  </div>
 
   <main class="container">
     <input id="searchInput" class="search-box" type="search" placeholder="जॉब, विभाग या पोस्ट खोजें (जैसे SSC, Railway, UP, Bank)..." />
@@ -186,12 +218,18 @@
   </main>
 
   <footer>
-    <p>© 2026–2027 Job Portal • सभी लिंक ऑफिशियल स्रोतों से</p>
-    <p style="margin-top:6px;">
-      <a href="#top" onclick="alert('यह पोर्टल सरकारी, प्राइवेट और फ्रेशर जॉब्स के ताज़ा अपडेट्स उपलब्ध कराता है।')">About</a>
-      <a href="#top" onclick="alert('संपर्क के लिए ईमेल: ay8218523@gmail.com')">Contact</a>
-      <a href="#top" onclick="alert('आवेदन करने से पहले हमेशा संबंधित विभाग का ऑफिशियल नोटिफिकेशन अवश्य जांच लें।')">Disclaimer</a>
-    </p>
+    <div class="footer-inner">
+      <div class="footer-box">
+        <strong>About & Disclaimer:</strong> यह वेबसाइट एक <strong>प्राइवेट (Non-Government) पोर्टल</strong> है, जिसका किसी भी सरकारी विभाग या मंत्रालय से कोई सीधा संबंध नहीं है। हम सिर्फ़ उम्मीदवारों की सुविधा के लिए सरकारी व प्राइवेट नौकरियों, रिज़ल्ट और एडमिट कार्ड की जानकारी इकट्ठा करके साझा करते हैं। आवेदन करने से पहले हमेशा संबंधित विभाग की ऑफिशियल वेबसाइट व नोटिफिकेशन ज़रूर जांच लें।
+      </div>
+      <div>
+        <strong>संपर्क (Contact Email):</strong>
+        <a href="mailto:ay8218523@gmail.com">ay8218523@gmail.com</a>
+      </div>
+      <div style="color:#94a3b8; font-size:0.76rem;">
+        © 2026–2027 Sarkari & Private Jobs Portal • सभी अधिकार सुरक्षित
+      </div>
+    </div>
   </footer>
 
   <script>
