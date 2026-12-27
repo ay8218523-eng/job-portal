@@ -1,317 +1,278 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SarkariPvtJobs.in - All Latest Government & Private Jobs, Results, Admit Card</title>
-  <meta name="description" content="SarkariPvtJobs.in पर पाएं सभी नई सरकारी नौकरी, प्राइवेट जॉब्स, वर्क फ्रॉम होम (WFH), एडमिट कार्ड, रिजल्ट और सरकारी योजनाओं की सटीक जानकारी।">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarkari & Private Jobs Portal</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
-    body { background-color: #f8fafc; color: #1e293b; }
-
-    /* Header */
-    .site-header { background: linear-gradient(135deg, #990000 0%, #7f0000 100%); color: #ffffff; text-align: center; padding: 18px 10px; }
-    .site-header h1 { font-size: 26px; font-weight: 800; letter-spacing: 0.8px; margin-bottom: 4px; }
-    .site-header p { font-size: 13.5px; opacity: 0.95; }
-
-    /* Top Navigation Bar */
-    .top-nav { background-color: #1e293b; padding: 10px 8px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; border-bottom: 2px solid #f59e0b; }
-    .top-nav a { color: #f8fafc; text-decoration: none; font-size: 13px; font-weight: 600; transition: color 0.2s; }
-    .top-nav a:hover { color: #facc15; }
-
-    /* Search Bar */
-    .search-container { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 14px 10px; background-color: #ffffff; border-bottom: 1px solid #e2e8f0; }
-    .search-input { width: 65%; max-width: 460px; padding: 9px 14px; font-size: 14px; border: 2px solid #990000; border-radius: 5px; outline: none; }
-    .search-btn { background-color: #990000; color: #ffffff; border: none; padding: 10px 16px; font-size: 13.5px; font-weight: bold; border-radius: 5px; cursor: pointer; }
-    .clear-btn { background-color: #64748b; color: #ffffff; border: none; padding: 10px 12px; font-size: 13px; font-weight: bold; border-radius: 5px; cursor: pointer; }
-
-    /* Quick Action Boxes */
-    .quick-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 1200px; margin: 12px auto; padding: 0 10px; }
-    .tool-btn { padding: 10px 6px; font-size: 12px; font-weight: bold; color: #fff; text-align: center; text-decoration: none; border-radius: 5px; line-height: 1.3; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    .bg-red { background-color: #dc2626; }
-    .bg-orange { background-color: #ea580c; }
-    .bg-purple { background-color: #7c3aed; }
-    .bg-green { background-color: #16a34a; }
-    .bg-blue { background-color: #0284c7; }
-    .bg-darkblue { background-color: #1d4ed8; }
-
-    /* Main Grid */
-    .portal-main-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 1200px; margin: 12px auto; padding: 0 10px; }
-    .box-table { border: 2px solid #990000; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; border-radius: 4px; overflow: hidden; }
-    .box-header { background-color: #990000; color: #ffffff; text-align: center; padding: 9px 6px; font-size: 15.5px; font-weight: bold; }
-    .box-list { list-style-type: none; padding: 6px 10px; margin: 0; flex-grow: 1; }
-    .box-list li { font-size: 13px; line-height: 1.45; padding: 7px 2px; border-bottom: 1px dashed #cbd5e1; }
-    .box-list li:last-child { border-bottom: none; }
-    .box-list li a { color: #003399; text-decoration: none; font-weight: 600; }
-    .box-list li a:hover { text-decoration: underline; color: #990000; }
-    .last-date-badge { color: #b91c1c; font-size: 11.5px; font-weight: bold; margin-left: 5px; background: #fef2f2; padding: 1px 5px; border-radius: 3px; border: 1px solid #fecaca; display: inline-block; }
-    .bullet { color: #990000; font-weight: bold; margin-right: 4px; }
-    .view-more-container { text-align: center; padding: 8px 4px 12px; background: #f8fafc; border-top: 1px solid #e2e8f0; }
-    .btn-view-more { background-color: #1d4ed8; color: #ffffff; border: none; cursor: pointer; font-size: 12.5px; font-weight: bold; padding: 7px 20px; border-radius: 20px; display: inline-block; text-decoration: none; }
-    .btn-view-more:hover { background-color: #1e40af; }
-
-    /* Footer & Legal Modal */
-    .site-footer { background-color: #1e293b; color: #e2e8f0; padding: 28px 15px; margin-top: 30px; font-size: 12.5px; line-height: 1.6; text-align: center; }
-    .footer-links { margin-bottom: 14px; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
-    .footer-links a { color: #60a5fa; text-decoration: none; font-weight: bold; font-size: 13px; }
-    .footer-links a:hover { text-decoration: underline; }
-    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 9999; align-items: center; justify-content: center; padding: 15px; }
-    .modal-box { background: #ffffff; color: #1e293b; max-width: 600px; width: 100%; padding: 22px; border-radius: 8px; position: relative; max-height: 82vh; overflow-y: auto; text-align: left; }
-    .modal-close { position: absolute; top: 12px; right: 14px; background: #990000; color: #fff; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; }
-
-    @media (min-width: 900px) {
-      .portal-main-grid { grid-template-columns: repeat(4, 1fr); }
-      .quick-tools { grid-template-columns: repeat(6, 1fr); }
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --active: #16a34a;
+      --expired: #dc2626;
+      --border: #e2e8f0;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 18px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header h1 { font-size: 1.35rem; font-weight: 700; }
+    header p { font-size: 0.85rem; opacity: 0.9; margin-top: 2px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      background: #fff;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .stats {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .dept {
+      font-size: 0.74rem;
+      color: var(--primary);
+      font-weight: 700;
+      background: #eff6ff;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #fff;
+    }
+    .badge.active { background: var(--active); }
+    .badge.expired { background: var(--expired); }
+    .card h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: grid;
+      gap: 3px;
+    }
+    .btn {
+      display: block;
+      text-align: center;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn.expired-btn { background: #475569; }
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: #fff;
+      border-radius: 12px;
+      grid-column: 1 / -1;
+    }
+    footer {
+      margin-top: 28px;
+      padding: 18px 14px;
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+    footer a { color: #93c5fd; text-decoration: none; margin: 0 8px; }
   </style>
 </head>
 <body>
-
-  <header class="site-header">
-    <h1>SARKARI & PVT RESULT</h1>
-    <p>SarkariPvtJobs.in — All Latest Government & Private Jobs, Freshers Hiring, Admit Card & Results</p>
+  <header>
+    <h1>Sarkari & Private Jobs</h1>
+    <p>रोज़ अपडेटेड सरकारी, प्राइवेट, फ्रेशर जॉब्स, रिज़ल्ट और एडमिट कार्ड</p>
   </header>
 
-  <nav class="top-nav">
-    <a href="index.html">🏠 Home</a>
-    <a href="#sarkari">🏛️ Latest Govt Jobs</a>
-    <a href="#private">💼 Private & WFH Jobs</a>
-    <a href="#fresher">🎓 Freshers Hiring</a>
-    <a href="#admit">🎫 Admit Card</a>
-    <a href="#results">📊 Results</a>
-    <a href="#yojana">🇮🇳 Sarkari Yojana</a>
-  </nav>
+  <main class="container">
+    <input id="searchInput" class="search-box" type="search" placeholder="जॉब, विभाग या पोस्ट खोजें (जैसे SSC, Railway, UP, Bank)..." />
 
-  <div class="search-container">
-    <input type="text" id="searchInput" class="search-input" placeholder="नौकरी, विभाग या योग्यता खोजें (जैसे: SSC, UP, 12th, Private)..." onkeyup="filterJobs()">
-    <button class="search-btn" onclick="filterJobs()">खोजें</button>
-    <button class="clear-btn" onclick="clearSearch()" title="Clear">X</button>
-  </div>
-
-  <div class="quick-tools">
-    <a href="#fresher" class="tool-btn bg-red">Freshers Walk-In<br>(0-Exp Jobs)</a>
-    <a href="#private" class="tool-btn bg-orange">Top Private & WFH<br>Hiring 2026</a>
-    <a href="#sarkari" class="tool-btn bg-purple">SSC / Railway / UP<br>Govt Recruitment</a>
-    <a href="#tenth" class="tool-btn bg-green">10th / 12th / ITI<br>Pass Jobs 2026</a>
-    <a href="#yojana" class="tool-btn bg-blue">सरकारी योजना<br>& Certificates</a>
-    <a href="#admit" class="tool-btn bg-darkblue">Admit Card &<br>Exam Result</a>
-  </div>
-
-  <main class="portal-main-grid">
-
-    <!-- 1. Latest Sarkari Jobs -->
-    <div class="box-table" id="sarkari">
-      <div class="box-header">Latest Sarkari Jobs</div>
-      <ul class="box-list" id="sarkari-jobs-list">
-        <li><span class="bullet">•</span><a href="job-details.html?title=SSC+MTS+%26+Havaldar+Online+Form+2026&dept=Staff+Selection+Commission">SSC MTS & Havaldar Online Form 2026</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=RRB+NTPC+10%2B2+UG+Online+Form&dept=Railway+Recruitment+Board">RRB NTPC 10+2 UG Online Form</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=UPSSSC+Junior+Engineer+JE+Recruitment&dept=UPSSSC">UPSSSC Junior Engineer JE Recruitment</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=SSC+GD+Constable+Online+Form+2026&dept=Staff+Selection+Commission">SSC GD Constable Online Form 2026</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=UP+Police+Sub+Inspector+SI+Recruitment&dept=UPPRPB">UP Police Sub Inspector SI Recruitment</a></li>
-      </ul>
-      <div class="view-more-container"><button class="btn-view-more" onclick="toggleBox('sarkari', this)">View More</button></div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">सभी (All)</button>
+      <button class="tab" data-cat="sarkari">सरकारी</button>
+      <button class="tab" data-cat="private">प्राइवेट / WFH</button>
+      <button class="tab" data-cat="fresher">फ्रेशर</button>
+      <button class="tab" data-cat="result">रिज़ल्ट</button>
+      <button class="tab" data-cat="admit">एडमिट कार्ड</button>
+      <button class="tab" data-cat="answerkey">आंसर की</button>
+      <button class="tab" data-cat="expired">बंद हो चुकी (Closed)</button>
     </div>
 
-    <!-- 2. Latest Private & WFH Jobs -->
-    <div class="box-table" id="private">
-      <div class="box-header">Latest Private & WFH Jobs</div>
-      <ul class="box-list" id="private-jobs-list">
-        <li><span class="bullet">•</span><a href="job-details.html?title=TCS+NQT+Registration+Drive+2026&dept=Tata+Consultancy+Services">TCS NQT Registration Drive 2026</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=HDFC+Bank+Operations+Executive+Hiring&dept=HDFC+Bank">HDFC Bank Operations Executive Hiring</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=Wipro+Customer+Support+WFH+Jobs&dept=Wipro">Wipro Customer Support WFH Jobs</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=Infosys+BPM+Process+Associate+Apply&dept=Infosys">Infosys BPM Process Associate Apply</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=ICICI+Bank+Phone+Banking+Officer&dept=ICICI+Bank">ICICI Bank Phone Banking Officer</a></li>
-      </ul>
-      <div class="view-more-container"><button class="btn-view-more" onclick="toggleBox('private', this)">View More</button></div>
-    </div>
-
-    <!-- 3. Freshers Jobs -->
-    <div class="box-table" id="fresher">
-      <div class="box-header">Freshers Jobs (12th / Graduate)</div>
-      <ul class="box-list" id="fresher-jobs-list">
-        <li><span class="bullet">•</span><a href="job-details.html?title=Amazon+Customer+Support+Trainee+(WFH)&dept=Amazon">Amazon Customer Support Trainee (WFH)</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=Axis+Bank+Young+Bankers+Program+2026&dept=Axis+Bank">Axis Bank Young Bankers Program 2026</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=Genpact+Junior+Process+Associate&dept=Genpact">Genpact Junior Process Associate</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=Tech+Mahindra+Voice+%2F+Non-Voice+Drive&dept=Tech+Mahindra">Tech Mahindra Voice / Non-Voice Drive</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=Flipkart+Supply+Chain+Associate&dept=Flipkart">Flipkart Supply Chain Associate</a></li>
-      </ul>
-      <div class="view-more-container"><button class="btn-view-more" onclick="toggleBox('fresher', this)">View More</button></div>
-    </div>
-        <!-- 4. Results -->
-    <div class="box-table" id="results">
-      <div class="box-header">Results</div>
-      <ul class="box-list" id="results-list">
-        <li><span class="bullet">•</span><a href="job-details.html?title=UPSSSC+PET+Result+%26+Score+Card+2026&dept=UPSSSC">UPSSSC PET Result & Score Card 2026</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=SSC+CGL+Tier-I+Result+2026+Declared&dept=SSC">SSC CGL Tier-I Result 2026 Declared</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=BPSC+71th+Mains+Result+Declared&dept=BPSC">BPSC 71th Mains Result Declared</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=UP+Police+Constable+Final+Result&dept=UPPRPB">UP Police Constable Final Result</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=IBPS+PO+Mains+Final+Result+2026&dept=IBPS">IBPS PO Mains Final Result 2026</a></li>
-      </ul>
-      <div class="view-more-container"><button class="btn-view-more" onclick="toggleBox('results', this)">View More</button></div>
-    </div>
-
-    <!-- 5. Admit Cards -->
-    <div class="box-table" id="admit">
-      <div class="box-header">Admit Cards</div>
-      <ul class="box-list" id="admit-list">
-        <li><span class="bullet">•</span><a href="job-details.html?title=IBPS+RRB+Officer+Scale-I+Admit+Card&dept=IBPS">IBPS RRB Officer Scale-I Admit Card</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=RRB+ALP+CBT+Exam+Admit+Card+2026&dept=Railway">RRB ALP CBT Exam Admit Card 2026</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=SSC+GD+Constable+Hall+Ticket+Download&dept=SSC">SSC GD Constable Hall Ticket Download</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=UP+Police+SI+Physical+Call+Letter+2026&dept=UPPRPB">UP Police SI Physical Call Letter 2026</a></li>
-      </ul>
-      <div class="view-more-container"><button class="btn-view-more" onclick="toggleBox('admit', this)">View More</button></div>
-    </div>
-
-    <!-- 6. Answer Key -->
-    <div class="box-table" id="answerkey">
-      <div class="box-header">Answer Key</div>
-      <ul class="box-list" id="answer-list">
-        <li><span class="bullet">•</span><a href="job-details.html?title=UPSSSC+PET+Official+Answer+Key+2026&dept=UPSSSC">UPSSSC PET Official Answer Key 2026</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=SSC+CGL+Tier-I+Answer+Key+Out&dept=SSC">SSC CGL Tier-I Answer Key Out</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=BSF+HC+RO+%2F+RM+Answer+Key+2026&dept=BSF">BSF HC RO / RM Answer Key 2026</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=RRB+ALP+Technician+Response+Key&dept=Railway">RRB ALP Technician Response Key</a></li>
-      </ul>
-      <div class="view-more-container"><button class="btn-view-more" onclick="toggleBox('answerkey', this)">View More</button></div>
-    </div>
-
-    <!-- 7. 10th / 12th / ITI Jobs -->
-    <div class="box-table" id="tenth">
-      <div class="box-header">10th / 12th / ITI Jobs</div>
-      <ul class="box-list" id="tenth-list">
-        <li><span class="bullet">•</span><a href="job-details.html?title=Railway+RRC+Apprentice+Trade+Online+Form&dept=Railway">Railway RRC Apprentice Trade Online Form</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=UPSSSC+12th+Level+Online+Form+2026&dept=UPSSSC">UPSSSC 12th Level Online Form 2026</a></li>
-        <li><span class="bullet">•</span><a href="job-details.html?title=ITBP+Motor+Mechanic+Online+Form+2026&dept=ITBP">ITBP Motor Mechanic Online Form 2026</a></li>
-      </ul>
-      <div class="view-more-container"><button class="btn-view-more" onclick="toggleBox('tenth', this)">View More</button></div>
-    </div>
-
-    <!-- 8. Documents & Sarkari Yojana -->
-    <div class="box-table" id="yojana">
-      <div class="box-header">Documents & Sarkari Yojana</div>
-      <ul class="box-list" id="yojana-list">
-        <li><span class="bullet">•</span><a href="https://pmsuryaghar.gov.in/" target="_blank" rel="noopener">PM Surya Ghar Muft Bijli Yojana Apply</a></li>
-        <li><span class="bullet">•</span><a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener">Aadhaar Card Download & Correction</a></li>
-        <li><span class="bullet">•</span><a href="https://www.onlineservices.nsdl.com/" target="_blank" rel="noopener">PAN Card Online Apply & Status</a></li>
-        <li><span class="bullet">•</span><a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">Voter ID Online Apply / ECI Portal</a></li>
-        <li><span class="bullet">•</span><a href="https://scholarship.up.gov.in/" target="_blank" rel="noopener">UP Scholarship Online Form 2026-27</a></li>
-        <li><span class="bullet">•</span><a href="https://pmkisan.gov.in/" target="_blank" rel="noopener">PM Kisan Samman Nidhi e-KYC & Status</a></li>
-      </ul>
-      <div class="view-more-container"><a href="https://www.india.gov.in/" target="_blank" rel="noopener" class="btn-view-more">All Govt Services</a></div>
-    </div>
-
+    <div class="stats" id="stats">लोड हो रहा है...</div>
+    <div class="grid" id="jobGrid"></div>
   </main>
 
-  <footer class="site-footer">
-    <div style="max-width: 1000px; margin: 0 auto;">
-      <div class="footer-links">
-        <a href="javascript:void(0)" onclick="openLegal('about')">About Us</a>
-        <a href="javascript:void(0)" onclick="openLegal('privacy')">Privacy Policy</a>
-        <a href="javascript:void(0)" onclick="openLegal('disclaimer')">Disclaimer</a>
-        <a href="mailto:ay8218523@gmail.com">Contact Us</a>
-      </div>
-      <p style="font-weight: bold; color: #facc15; margin-bottom: 6px;">⚠️ अस्वीकरण / Disclaimer</p>
-      <p style="margin-bottom: 12px; color: #cbd5e1;"><strong>SarkariPvtJobs.in</strong> किसी भी सरकारी मंत्रालय, विभाग या आधिकारिक संस्था से संबद्ध या प्रमाणित नहीं है। यह एक निजी सूचनात्मक पोर्टल है जिसका उद्देश्य उम्मीदवारों तक सरकारी व निजी नौकरियों, एडमिट कार्ड, रिजल्ट और योजनाओं की जानकारी सरल भाषा में पहुँचाना है।</p>
-      <p style="font-size: 11.5px; color: #94a3b8;">© 2026 SarkariPvtJobs.in — All Rights Reserved. | Business & Support: ay8218523@gmail.com</p>
-    </div>
+  <footer>
+    <p>© 2026–2027 Job Portal • सभी लिंक ऑफिशियल स्रोतों से</p>
+    <p style="margin-top:6px;">
+      <a href="#top" onclick="alert('यह पोर्टल सरकारी, प्राइवेट और फ्रेशर जॉब्स के ताज़ा अपडेट्स उपलब्ध कराता है।')">About</a>
+      <a href="#top" onclick="alert('संपर्क के लिए ईमेल: ay8218523@gmail.com')">Contact</a>
+      <a href="#top" onclick="alert('आवेदन करने से पहले हमेशा संबंधित विभाग का ऑफिशियल नोटिफिकेशन अवश्य जांच लें।')">Disclaimer</a>
+    </p>
   </footer>
 
-  <!-- Legal Info Modal -->
-  <div id="legalModal" class="modal-overlay">
-    <div class="modal-box">
-      <button class="modal-close" onclick="document.getElementById('legalModal').style.display='none'">X</button>
-      <h3 id="legalTitle" style="color:#990000; margin-bottom:10px; font-size:18px;"></h3>
-      <p id="legalBody" style="font-size:14px; line-height:1.65; color:#334155;"></p>
-    </div>
-  </div>
-
   <script>
-    const SUPABASE_URL = "https://anyhcstvepkrxualrfak.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_LK9xI-AnpXczlS0doodPFA_OUsTSszm";
     let allJobs = [];
-    let expandedState = {};
+    let activeCat = "all";
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const inp = document.getElementById("searchInput");
-      if (inp) inp.value = "";
-      loadJobs();
+    function formatDate(d) {
+      if (!d) return "नोटिफिकेशन देखें";
+      return d;
+    }
+
+    function renderJobs() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("jobGrid");
+      const stats = document.getElementById("stats");
+
+      const filtered = allJobs.filter(job => {
+        const isExpired = job.status === "Expired";
+        if (activeCat === "expired") {
+          if (!isExpired) return false;
+        } else if (activeCat !== "all") {
+          if (job.category !== activeCat) return false;
+        }
+        if (q) {
+          const hay = `${job.title} ${job.company_dept} ${job.eligibility} ${job.category}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      stats.textContent = `कुल ${filtered.length} अपडेट दिख रहे हैं`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">इस श्रेणी में अभी कोई जॉब नहीं मिली।</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(job => {
+        const expired = job.status === "Expired";
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="dept">${job.company_dept || "जॉब अपडेट"}</span>
+                <span class="badge ${expired ? "expired" : "active"}">${expired ? "Closed" : "Active"}</span>
+              </div>
+              <h2>${job.title}</h2>
+              <div class="meta">
+                <div><strong>कुल पद:</strong> ${job.total_posts || "विज्ञप्ति देखें"}</div>
+                <div><strong>योग्यता:</strong> ${job.eligibility || "नोटिफिकेशन देखें"}</div>
+                <div><strong>अंतिम तिथि:</strong> ${formatDate(job.last_date)}</div>
+              </div>
+            </div>
+            <a class="btn ${expired ? "expired-btn" : ""}" href="job-details.html?id=${encodeURIComponent(job.id)}">
+              पूरी जानकारी देखें →
+            </a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("tab")) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      e.target.classList.add("active");
+      activeCat = e.target.dataset.cat;
+      renderJobs();
     });
 
-    async function loadJobs() {
-      try {
-        const response = await fetch(`${SUPABASE_URL}/rest/v1/jobs?status=eq.Active&order=id.desc&limit=400`, {
-          headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-        });
-        if (!response.ok) return;
-        allJobs = await response.json();
-        if (allJobs && allJobs.length > 0) renderDynamicJobs();
-      } catch (err) {
-        console.log("Database Sync Notice:", err.message);
-      }
-    }
+    document.getElementById("searchInput").addEventListener("input", renderJobs);
 
-    function renderDynamicJobs() {
-      const mapping = [
-        { key: "sarkari", listId: "sarkari-jobs-list", filter: j => !j.category || j.category.toLowerCase() === "sarkari" },
-        { key: "private", listId: "private-jobs-list", filter: j => j.category && j.category.toLowerCase() === "private" },
-        { key: "fresher", listId: "fresher-jobs-list", filter: j => j.category && (j.category.toLowerCase() === "fresher" || j.category.toLowerCase() === "freshers") },
-        { key: "results", listId: "results-list", filter: j => j.category && j.category.toLowerCase() === "result" },
-        { key: "admit", listId: "admit-list", filter: j => j.category && j.category.toLowerCase() === "admit" },
-        { key: "answerkey", listId: "answer-list", filter: j => j.category && j.category.toLowerCase() === "answerkey" }
-      ];
-
-      mapping.forEach(item => {
-        const ul = document.getElementById(item.listId);
-        if (!ul) return;
-        const matched = allJobs.filter(item.filter);
-        if (matched.length === 0) return;
-
-        const visibleJobs = expandedState[item.key] ? matched : matched.slice(0, 35);
-        ul.innerHTML = visibleJobs.map(j => {
-          const dateText = j.last_date ? j.last_date : "Check Notice";
-          const dateBadge = `<span class="last-date-badge">Last Date: ${dateText}</span>`;
-          return `<li><span class="bullet">•</span><a href="job-details.html?id=${j.id}">${j.title}</a> ${dateBadge}</li>`;
-        }).join("");
+    fetch("jobs.json?v=" + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        allJobs = Array.isArray(data) ? data : [];
+        renderJobs();
+      })
+      .catch(() => {
+        document.getElementById("jobGrid").innerHTML =
+          `<div class="empty">jobs.json लोड नहीं हो सका। कृपया थोड़ी देर बाद रिफ्रेश करें।</div>`;
       });
-    }
-
-    function toggleBox(catKey, btn) {
-      expandedState[catKey] = !expandedState[catKey];
-      btn.innerText = expandedState[catKey] ? "Show Less" : "View More";
-      renderDynamicJobs();
-    }
-
-    function filterJobs() {
-      const term = document.getElementById("searchInput").value.trim().toLowerCase();
-      document.querySelectorAll(".box-list li").forEach(li => {
-        const txt = li.innerText.toLowerCase();
-        li.style.display = (term === "" || txt.includes(term)) ? "" : "none";
-      });
-    }
-
-    function clearSearch() {
-      document.getElementById("searchInput").value = "";
-      filterJobs();
-    }
-
-    function openLegal(type) {
-      const data = {
-        about: {
-          title: "About Us — SarkariPvtJobs.in",
-          body: "SarkariPvtJobs.in भारत के युवाओं और छात्रों के लिए बनाया गया एक भरोसेमंद जॉब और करियर सूचना पोर्टल है। यहाँ हम केंद्र व राज्य सरकार की भर्तियों (SSC, Railway, UPSSSC, Police, Bank) के साथ-साथ प्रमाणित प्राइवेट और वर्क-फ्रॉम-होम (WFH) नौकरियों, एडमिट कार्ड, रिजल्ट और सरकारी योजनाओं की सटीक जानकारी प्रदान करते हैं।"
-        },
-        privacy: {
-          title: "Privacy Policy — SarkariPvtJobs.in",
-          body: "हम अपने विज़िटर्स की गोपनीयता का पूरा सम्मान करते हैं। SarkariPvtJobs.in किसी भी यूज़र का व्यक्तिगत डेटा (जैसे आधार नंबर, बैंक विवरण या पासवर्ड) नहीं मांगता है। वेबसाइट के बेहतर अनुभव और विज्ञापनों (Google AdSense) के लिए मानक कुकीज़ (Cookies) का उपयोग किया जा सकता है।"
-        },
-        disclaimer: {
-          title: "Disclaimer (अस्वीकरण)",
-          body: "इस वेबसाइट पर प्रकाशित सभी जानकारियां आधिकारिक अधिसूचनाओं और विश्वसनीय स्रोतों से एकत्र की जाती हैं। यह कोई सरकारी वेबसाइट नहीं है। किसी भी पद पर आवेदन करने से पहले कृपया संबंधित विभाग की आधिकारिक वेबसाइट पर जानकारी की पुष्टि अवश्य करें।"
-        }
-      };
-      document.getElementById("legalTitle").innerText = data[type].title;
-      document.getElementById("legalBody").innerText = data[type].body;
-      document.getElementById("legalModal").style.display = "flex";
-    }
   </script>
 </body>
 </html>
